@@ -50,26 +50,19 @@ export function AgentApp() {
     logout,
   } = useRecoverStore();
 
-  const [tab, setTab] = useState('worklist'); // 'worklist' | 'activity'
-  const [filter, setFilter] = useState('all'); // 'all' | 'today' | 'high'
+  const [tab, setTab] = useState('worklist');
+  const [filter, setFilter] = useState('all');
   const [selectedCaseId, setSelectedCaseId] = useState(null);
-  const [activeAction, setActiveAction] = useState(null); // 'checkin' | 'note' | 'promise' | 'pay'
+  const [activeAction, setActiveAction] = useState(null);
   const [explainCase, setExplainCase] = useState(null);
 
-  // Check-in state
   const [gpsPreview, setGpsPreview] = useState(null);
-
-  // Note + voice state
   const [noteLang, setNoteLang] = useState('Hindi');
   const [noteText, setNoteText] = useState('');
   const [isRecording, setIsRecording] = useState(false);
   const [voiceResult, setVoiceResult] = useState(null);
-
-  // Promise state
   const [promiseDate, setPromiseDate] = useState('2026-12-08');
   const [promiseAmount, setPromiseAmount] = useState('');
-
-  // Payment state
   const [payMethod, setPayMethod] = useState('Payment Link');
   const [payAmount, setPayAmount] = useState('');
   const [receiptData, setReceiptData] = useState(null);
@@ -103,10 +96,6 @@ export function AgentApp() {
       setReceiptData(null);
     }
   }, [selectedCase?.id]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const handleOpenCase = (id) => {
-    setSelectedCaseId(id);
-  };
 
   const handleSimulateGps = () => {
     if (!selectedCase) return;
@@ -195,13 +184,13 @@ export function AgentApp() {
   return (
     <div className="relative z-10 mx-auto flex min-h-screen max-w-md flex-col pb-24">
       {/* Mobile Header */}
-      <header className="sticky top-0 z-30 border-b border-white/15 bg-slate-950/75 px-4 py-3 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-stone-200 bg-[#F5F3EE]/90 px-4 py-3 backdrop-blur-lg">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-teal-300">
-              RecoverIQ Agent
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal-800">
+              RecoverIQ Field
             </p>
-            <h1 className="text-lg font-bold text-white">Sunil Deshmukh · Mumbai</h1>
+            <h1 className="text-lg font-bold text-stone-900">Sunil Deshmukh · Mumbai</h1>
           </div>
 
           <div className="flex items-center gap-2">
@@ -211,18 +200,18 @@ export function AgentApp() {
               aria-pressed={offlineMode}
               className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors ${
                 offlineMode
-                  ? 'border-amber-400/50 bg-amber-500/20 text-amber-100'
-                  : 'border-white/20 bg-white/10 text-slate-100 hover:bg-white/15'
+                  ? 'border-amber-300 bg-amber-50 text-amber-900'
+                  : 'border-stone-300 bg-white text-stone-800 hover:bg-stone-100'
               }`}
             >
               {offlineMode ? (
                 <>
-                  <WifiOff className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                  <WifiOff className="h-4 w-4 text-amber-700" aria-hidden="true" />
                   Offline
                 </>
               ) : (
                 <>
-                  <Wifi className="h-4 w-4 text-teal-300" aria-hidden="true" />
+                  <Wifi className="h-4 w-4 text-teal-700" aria-hidden="true" />
                   Online
                 </>
               )}
@@ -235,7 +224,7 @@ export function AgentApp() {
                 navigate('/');
               }}
               aria-label="Switch role"
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 hover:bg-white/15"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-stone-300 bg-white text-stone-700 hover:bg-stone-100"
             >
               <LogOut className="h-5 w-5" />
             </button>
@@ -243,8 +232,8 @@ export function AgentApp() {
         </div>
 
         {syncingCount > 0 && (
-          <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-teal-400/40 bg-teal-400/15 px-3 py-1 text-sm font-semibold text-teal-200">
-            <RefreshCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+          <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-teal-300 bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-900">
+            <RefreshCw className="h-3.5 w-3.5 animate-spin text-teal-700" aria-hidden="true" />
             Syncing {syncingCount} items...
           </div>
         )}
@@ -263,57 +252,56 @@ export function AgentApp() {
             <button
               type="button"
               onClick={() => setSelectedCaseId(null)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-base font-medium text-slate-100 hover:bg-white/15"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-base font-medium text-stone-800 hover:bg-stone-100"
             >
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               Back to Worklist
             </button>
 
-            {/* Case Summary Card (Unmasked for Agent's own case) */}
             <GlassCard className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-teal-300">{selectedCase.id}</span>
+                    <span className="text-sm font-semibold text-teal-800">{selectedCase.id}</span>
                     {revealedCaseIds[selectedCase.id] && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-teal-400/35 bg-teal-400/10 px-2 py-0.5 text-xs font-medium text-teal-200">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-50 px-2 py-0.5 text-xs font-medium text-teal-900">
                         <Eye className="h-3 w-3" aria-hidden="true" /> PII Viewed
                       </span>
                     )}
                   </div>
-                  <h2 className="mt-1 text-2xl font-bold text-white">{selectedCase.name}</h2>
-                  <p className="text-base text-slate-200">
+                  <h2 className="mt-1 font-display text-3xl text-stone-900">{selectedCase.name}</h2>
+                  <p className="text-base text-stone-700">
                     {selectedCase.phone} · {selectedCase.accountNo}
                   </p>
                 </div>
                 <RiskBadge risk={selectedCase.risk} tag={selectedCase.tag} />
               </div>
 
-              <p className="mt-3 text-sm text-slate-200">
-                <MapPin className="mr-1 inline h-4 w-4 text-teal-300" aria-hidden="true" />
+              <p className="mt-3 text-sm text-stone-600">
+                <MapPin className="mr-1 inline h-4 w-4 text-teal-700" aria-hidden="true" />
                 {selectedCase.address} ({selectedCase.distanceKm} km)
               </p>
 
-              <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-white/15 bg-white/5 p-3.5">
+              <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-stone-200 bg-[#F8F6F1] p-3.5">
                 <div>
-                  <p className="text-xs text-slate-200">Amount Due</p>
-                  <p className="mt-0.5 text-lg font-bold text-white">
+                  <p className="text-xs text-stone-600">Amount Due</p>
+                  <p className="mt-0.5 text-lg font-bold text-stone-900 tabular-nums">
                     {formatINR(selectedCase.amountDue)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-200">DPD</p>
-                  <p className="mt-0.5 text-lg font-bold text-amber-200">{selectedCase.dpd}d</p>
+                  <p className="text-xs text-stone-600">DPD</p>
+                  <p className="mt-0.5 text-lg font-bold text-amber-800 tabular-nums">{selectedCase.dpd}d</p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-200">Payment</p>
+                  <p className="text-xs text-stone-600">Payment</p>
                   <p
                     className={`mt-0.5 text-lg font-bold ${
                       selectedCase.paymentStatus === 'Paid'
-                        ? 'text-teal-300'
+                        ? 'text-teal-800'
                         : selectedCase.paymentStatus === 'Pending'
-                        ? 'text-amber-300'
-                        : 'text-slate-100'
+                        ? 'text-amber-700'
+                        : 'text-stone-800'
                     }`}
                   >
                     {selectedCase.paymentStatus}
@@ -322,9 +310,9 @@ export function AgentApp() {
               </div>
 
               {selectedCase.promise && (
-                <div className="mt-3 flex items-center justify-between rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm">
-                  <span className="text-slate-200">Promise Status</span>
-                  <span className="font-semibold capitalize text-white">
+                <div className="mt-3 flex items-center justify-between rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm">
+                  <span className="text-stone-600">Promise Status</span>
+                  <span className="font-semibold capitalize text-stone-900">
                     {selectedCase.promise.status.replace('_', ' ')} ·{' '}
                     {formatINR(selectedCase.promise.amount)} ({selectedCase.promise.date})
                   </span>
@@ -332,14 +320,13 @@ export function AgentApp() {
               )}
             </GlassCard>
 
-            {/* Why This Score */}
             <GlassCard className="p-5">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-lg font-bold text-white">Why this score ({selectedCase.score}/100)</h3>
+                <h3 className="text-lg font-bold text-stone-900">Why this score ({selectedCase.score}/100)</h3>
                 <button
                   type="button"
                   onClick={() => setExplainCase(selectedCase)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-teal-400/40 bg-teal-400/15 px-3 py-1.5 text-sm font-semibold text-teal-200 hover:bg-teal-400/25"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-teal-300 bg-teal-50 px-3 py-1.5 text-sm font-semibold text-teal-900 hover:bg-teal-100"
                 >
                   <BrainCircuit className="h-4 w-4" aria-hidden="true" />
                   Details
@@ -349,7 +336,7 @@ export function AgentApp() {
                 {selectedCase.reasons.map((r) => (
                   <span
                     key={r.label}
-                    className="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-sm font-medium text-slate-100"
+                    className="rounded-xl border border-stone-200 bg-stone-100 px-3 py-1.5 text-sm font-medium text-stone-800"
                   >
                     {r.label} ({r.contribution}%)
                   </span>
@@ -357,16 +344,15 @@ export function AgentApp() {
               </div>
             </GlassCard>
 
-            {/* Hardship / Dispute Guard OR Collection Actions */}
             {isPaused ? (
-              <GlassCard className="border-amber-400/40 bg-amber-500/10 p-5">
+              <GlassCard className="border-amber-300 bg-amber-50 p-5">
                 <div className="flex items-start gap-3">
-                  <PauseCircle className="mt-0.5 h-6 w-6 shrink-0 text-amber-300" aria-hidden="true" />
+                  <PauseCircle className="mt-0.5 h-6 w-6 shrink-0 text-amber-700" aria-hidden="true" />
                   <div>
-                    <h3 className="text-lg font-bold text-amber-100">
+                    <h3 className="text-lg font-bold text-amber-950">
                       Collection Paused ({selectedCase.tag})
                     </h3>
-                    <p className="mt-1 text-base text-slate-100">
+                    <p className="mt-1 text-base text-stone-800">
                       Outbound collection actions are disabled while this case is under{' '}
                       {selectedCase.tag} review.
                     </p>
@@ -375,15 +361,15 @@ export function AgentApp() {
               </GlassCard>
             ) : (
               <GlassCard className="p-4">
-                <h3 className="mb-3 text-base font-bold text-white">Field Actions</h3>
+                <h3 className="mb-3 text-base font-bold text-stone-900">Field Actions</h3>
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => setActiveAction(activeAction === 'checkin' ? null : 'checkin')}
                     className={`min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-semibold transition-all ${
                       activeAction === 'checkin'
-                        ? 'border-teal-400 bg-teal-400 text-slate-950'
-                        : 'border-white/20 bg-white/10 text-white hover:bg-white/15'
+                        ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                        : 'border-stone-300 bg-white text-stone-800 hover:bg-stone-100'
                     }`}
                   >
                     <MapPin className="mr-1.5 inline h-4 w-4" aria-hidden="true" />
@@ -394,8 +380,8 @@ export function AgentApp() {
                     onClick={() => setActiveAction(activeAction === 'note' ? null : 'note')}
                     className={`min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-semibold transition-all ${
                       activeAction === 'note'
-                        ? 'border-teal-400 bg-teal-400 text-slate-950'
-                        : 'border-white/20 bg-white/10 text-white hover:bg-white/15'
+                        ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                        : 'border-stone-300 bg-white text-stone-800 hover:bg-stone-100'
                     }`}
                   >
                     <MessageSquarePlus className="mr-1.5 inline h-4 w-4" aria-hidden="true" />
@@ -406,8 +392,8 @@ export function AgentApp() {
                     onClick={() => setActiveAction(activeAction === 'promise' ? null : 'promise')}
                     className={`min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-semibold transition-all ${
                       activeAction === 'promise'
-                        ? 'border-teal-400 bg-teal-400 text-slate-950'
-                        : 'border-white/20 bg-white/10 text-white hover:bg-white/15'
+                        ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                        : 'border-stone-300 bg-white text-stone-800 hover:bg-stone-100'
                     }`}
                   >
                     <CalendarCheck2 className="mr-1.5 inline h-4 w-4" aria-hidden="true" />
@@ -418,8 +404,8 @@ export function AgentApp() {
                     onClick={() => setActiveAction(activeAction === 'pay' ? null : 'pay')}
                     className={`min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-semibold transition-all ${
                       activeAction === 'pay'
-                        ? 'border-teal-400 bg-teal-400 text-slate-950'
-                        : 'border-white/20 bg-white/10 text-white hover:bg-white/15'
+                        ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                        : 'border-stone-300 bg-white text-stone-800 hover:bg-stone-100'
                     }`}
                   >
                     <CreditCard className="mr-1.5 inline h-4 w-4" aria-hidden="true" />
@@ -427,17 +413,16 @@ export function AgentApp() {
                   </button>
                 </div>
 
-                {/* Action Drawer: Check-in */}
                 {activeAction === 'checkin' && (
-                  <div className="mt-4 rounded-2xl border border-white/15 bg-white/5 p-4">
+                  <div className="mt-4 rounded-2xl border border-stone-200 bg-[#F8F6F1] p-4">
                     <button type="button" onClick={handleSimulateGps} className="btn-primary w-full">
                       <MapPin className="h-5 w-5" aria-hidden="true" />
                       Check in at location
                     </button>
                     {gpsPreview && (
-                      <div className="mt-3 rounded-xl border border-teal-400/40 bg-teal-400/10 p-3 text-sm text-teal-100">
+                      <div className="mt-3 rounded-xl border border-teal-300 bg-teal-50 p-3 text-sm text-teal-950">
                         <p className="font-semibold">
-                          <CheckCircle2 className="mr-1 inline h-4 w-4 text-teal-300" />
+                          <CheckCircle2 className="mr-1 inline h-4 w-4 text-teal-700" />
                           GPS Verified
                         </p>
                         <p className="mt-1">
@@ -451,11 +436,10 @@ export function AgentApp() {
                   </div>
                 )}
 
-                {/* Action Drawer: Add Note + Voice */}
                 {activeAction === 'note' && (
-                  <div className="mt-4 space-y-3 rounded-2xl border border-white/15 bg-white/5 p-4">
+                  <div className="mt-4 space-y-3 rounded-2xl border border-stone-200 bg-[#F8F6F1] p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <label htmlFor="note-lang" className="text-sm font-semibold text-slate-100">
+                      <label htmlFor="note-lang" className="text-sm font-semibold text-stone-800">
                         Language
                       </label>
                       <select
@@ -464,30 +448,28 @@ export function AgentApp() {
                         onChange={(e) => setNoteLang(e.target.value)}
                         className="glass-input min-h-[40px] py-1 text-sm"
                       >
-                        <option value="Hindi" className="bg-slate-900">Hindi</option>
-                        <option value="Marathi" className="bg-slate-900">Marathi</option>
-                        <option value="English" className="bg-slate-900">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Marathi">Marathi</option>
+                        <option value="English">English</option>
                       </select>
                     </div>
 
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={handleStartVoice}
-                        disabled={isRecording}
-                        className="btn-secondary flex-1"
-                      >
-                        <Mic className={`h-5 w-5 ${isRecording ? 'animate-pulse text-red-400' : 'text-teal-300'}`} />
-                        {isRecording ? 'Listening...' : 'Tap to Speak'}
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={handleStartVoice}
+                      disabled={isRecording}
+                      className="btn-secondary w-full"
+                    >
+                      <Mic className={`h-5 w-5 ${isRecording ? 'animate-pulse text-rose-600' : 'text-teal-700'}`} />
+                      {isRecording ? 'Listening...' : 'Tap to Speak'}
+                    </button>
 
                     {isRecording && (
-                      <div className="flex h-12 items-center justify-center gap-1.5 rounded-xl border border-teal-400/30 bg-teal-400/10 px-4" aria-label="Recording waveform">
+                      <div className="flex h-12 items-center justify-center gap-1.5 rounded-xl border border-teal-300 bg-teal-50 px-4" aria-label="Recording waveform">
                         {[18, 32, 22, 38, 26, 36, 16, 30, 24, 34, 20].map((h, idx) => (
                           <span
                             key={idx}
-                            className="w-1.5 animate-pulse rounded-full bg-teal-300"
+                            className="w-1.5 animate-pulse rounded-full bg-teal-700"
                             style={{ height: `${h}px`, animationDelay: `${idx * 70}ms` }}
                           />
                         ))}
@@ -495,13 +477,13 @@ export function AgentApp() {
                     )}
 
                     {voiceResult && (
-                      <div className="space-y-2 rounded-xl border border-teal-400/35 bg-teal-400/10 p-3 text-sm">
-                        <p className="font-semibold text-teal-200">
+                      <div className="space-y-2 rounded-xl border border-teal-300 bg-teal-50 p-3 text-sm">
+                        <p className="font-semibold text-teal-900">
                           Original ({voiceResult.language}) · {formatDateTime(voiceResult.timestamp)}
                         </p>
-                        <p className="text-white">{voiceResult.original}</p>
-                        <p className="font-semibold text-teal-200">Translated</p>
-                        <p className="text-slate-100">{voiceResult.translated}</p>
+                        <p className="text-stone-900">{voiceResult.original}</p>
+                        <p className="font-semibold text-teal-900">Translated</p>
+                        <p className="text-stone-800">{voiceResult.translated}</p>
                       </div>
                     )}
 
@@ -519,16 +501,15 @@ export function AgentApp() {
                       disabled={!noteText.trim() && !voiceResult}
                       className="btn-primary w-full"
                     >
-                      Confirm & Save Note
+                      Confirm &amp; Save Note
                     </button>
                   </div>
                 )}
 
-                {/* Action Drawer: Record Promise */}
                 {activeAction === 'promise' && (
-                  <form onSubmit={handleSavePromise} className="mt-4 space-y-3 rounded-2xl border border-white/15 bg-white/5 p-4">
+                  <form onSubmit={handleSavePromise} className="mt-4 space-y-3 rounded-2xl border border-stone-200 bg-[#F8F6F1] p-4">
                     <div>
-                      <label htmlFor="promise-date" className="block text-sm font-semibold text-slate-100">
+                      <label htmlFor="promise-date" className="block text-sm font-semibold text-stone-800">
                         Promise Date
                       </label>
                       <input
@@ -541,7 +522,7 @@ export function AgentApp() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="promise-amount" className="block text-sm font-semibold text-slate-100">
+                      <label htmlFor="promise-amount" className="block text-sm font-semibold text-stone-800">
                         Promised Amount (₹)
                       </label>
                       <input
@@ -560,11 +541,10 @@ export function AgentApp() {
                   </form>
                 )}
 
-                {/* Action Drawer: Collect Payment */}
                 {activeAction === 'pay' && (
-                  <div className="mt-4 space-y-3 rounded-2xl border border-white/15 bg-white/5 p-4">
+                  <div className="mt-4 space-y-3 rounded-2xl border border-stone-200 bg-[#F8F6F1] p-4">
                     <div>
-                      <label htmlFor="pay-amount" className="block text-sm font-semibold text-slate-100">
+                      <label htmlFor="pay-amount" className="block text-sm font-semibold text-stone-800">
                         Collection Amount (₹)
                       </label>
                       <input
@@ -582,7 +562,7 @@ export function AgentApp() {
                         onClick={() => handleStartPayment('Payment Link')}
                         className="btn-secondary text-sm"
                       >
-                        <Send className="h-4 w-4 text-teal-300" />
+                        <Send className="h-4 w-4 text-teal-700" />
                         Send link
                       </button>
                       <button
@@ -590,23 +570,23 @@ export function AgentApp() {
                         onClick={() => handleStartPayment('UPI QR')}
                         className="btn-secondary text-sm"
                       >
-                        <QrCode className="h-4 w-4 text-teal-300" />
+                        <QrCode className="h-4 w-4 text-teal-700" />
                         Show QR
                       </button>
                     </div>
 
                     {selectedCase.paymentStatus === 'Pending' && (
-                      <div className="space-y-3 rounded-xl border border-amber-400/40 bg-amber-500/15 p-3.5">
+                      <div className="space-y-3 rounded-xl border border-amber-300 bg-amber-50 p-3.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-sm font-bold text-amber-100">
+                          <span className="text-sm font-bold text-amber-950">
                             Status: Pending Gateway Webhook
                           </span>
-                          <span className="rounded-full bg-amber-400/20 px-2.5 py-0.5 text-xs font-semibold text-amber-200">
+                          <span className="rounded-full bg-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-950">
                             Not Paid Yet
                           </span>
                         </div>
                         {payMethod === 'UPI QR' && (
-                          <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-white p-2 text-slate-900">
+                          <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-xl border border-stone-200 bg-white p-2 text-stone-900">
                             <QrCode className="h-20 w-20" />
                           </div>
                         )}
@@ -622,15 +602,15 @@ export function AgentApp() {
                     )}
 
                     {receiptData && (
-                      <div className="rounded-xl border border-teal-400/50 bg-teal-400/15 p-3.5 text-sm">
-                        <div className="flex items-center gap-2 font-bold text-teal-200">
+                      <div className="rounded-xl border border-teal-300 bg-teal-50 p-3.5 text-sm">
+                        <div className="flex items-center gap-2 font-bold text-teal-900">
                           <Receipt className="h-4 w-4" />
                           Payment Confirmed — Receipt
                         </div>
-                        <p className="mt-1 text-white">
+                        <p className="mt-1 text-stone-900">
                           Amount: {formatINR(receiptData.amount)} · Ref: {receiptData.gatewayRef}
                         </p>
-                        <p className="text-slate-200">
+                        <p className="text-stone-600">
                           Verified at {formatDateTime(receiptData.verifiedAt)}
                         </p>
                       </div>
@@ -640,9 +620,8 @@ export function AgentApp() {
               </GlassCard>
             )}
 
-            {/* Case Timeline */}
             <GlassCard className="p-5">
-              <h3 className="mb-3 text-lg font-bold text-white">Case Trail</h3>
+              <h3 className="mb-3 text-lg font-bold text-stone-900">Case Trail</h3>
               <Timeline items={selectedCase.timeline} />
             </GlassCard>
           </motion.div>
@@ -660,8 +639,8 @@ export function AgentApp() {
                   onClick={() => setFilter(pill.id)}
                   className={`min-h-[44px] shrink-0 rounded-xl border px-4 py-2 text-sm font-semibold transition-all ${
                     filter === pill.id
-                      ? 'border-teal-400 bg-teal-400 text-slate-950'
-                      : 'border-white/18 bg-white/8 text-slate-100 hover:bg-white/15'
+                      ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                      : 'border-stone-300 bg-white text-stone-800 hover:bg-stone-100'
                   }`}
                 >
                   {pill.label}
@@ -670,7 +649,7 @@ export function AgentApp() {
             </div>
 
             {filteredCases.length === 0 ? (
-              <GlassCard className="p-6 text-center text-base text-slate-200">
+              <GlassCard className="p-6 text-center text-base text-stone-600">
                 No cases match this filter.
               </GlassCard>
             ) : (
@@ -679,27 +658,27 @@ export function AgentApp() {
                   <GlassCard
                     key={c.id}
                     hover
-                    onClick={() => handleOpenCase(c.id)}
+                    onClick={() => setSelectedCaseId(c.id)}
                     className="p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-xs font-semibold text-teal-300">
+                        <span className="text-xs font-semibold text-teal-800">
                           #{idx + 1} Priority · {maskAccount(c.accountNo)}
                         </span>
-                        <h2 className="mt-0.5 text-lg font-bold text-white">{maskName(c.name)}</h2>
-                        <p className="text-sm text-slate-200">{maskPhone(c.phone)}</p>
+                        <h2 className="mt-0.5 text-lg font-bold text-stone-900">{maskName(c.name)}</h2>
+                        <p className="text-sm text-stone-600">{maskPhone(c.phone)}</p>
                       </div>
                       <RiskBadge risk={c.risk} tag={c.tag} />
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between border-t border-white/12 pt-3 text-base">
-                      <span className="font-bold text-white">{formatINR(c.amountDue)}</span>
-                      <span className="text-sm font-medium text-amber-200">{c.dpd} DPD</span>
-                      <span className="text-sm text-slate-200">{c.distanceKm} km away</span>
+                    <div className="mt-3 flex items-center justify-between border-t border-stone-200 pt-3 text-base">
+                      <span className="font-bold text-stone-900 tabular-nums">{formatINR(c.amountDue)}</span>
+                      <span className="text-sm font-semibold text-amber-800 tabular-nums">{c.dpd} DPD</span>
+                      <span className="text-sm text-stone-600">{c.distanceKm} km away</span>
                     </div>
 
-                    <p className="mt-2 text-sm text-slate-200">{c.topReason}</p>
+                    <p className="mt-2 text-sm text-stone-600">{c.topReason}</p>
                   </GlassCard>
                 ))}
               </div>
@@ -708,15 +687,15 @@ export function AgentApp() {
         ) : (
           <div className="space-y-4">
             <GlassCard className="p-5">
-              <h2 className="text-lg font-bold text-white">Today&apos;s Field Summary</h2>
+              <h2 className="text-lg font-bold text-stone-900">Today&apos;s Field Summary</h2>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-white/15 bg-white/5 p-3">
-                  <p className="text-sm text-slate-200">Assigned Cases</p>
-                  <p className="text-2xl font-bold text-white">{agentCases.length}</p>
+                <div className="rounded-xl border border-stone-200 bg-[#F8F6F1] p-3">
+                  <p className="text-sm text-stone-600">Assigned Cases</p>
+                  <p className="text-2xl font-bold text-stone-900 tabular-nums">{agentCases.length}</p>
                 </div>
-                <div className="rounded-xl border border-white/15 bg-white/5 p-3">
-                  <p className="text-sm text-slate-200">Recovered</p>
-                  <p className="text-2xl font-bold text-teal-300">
+                <div className="rounded-xl border border-stone-200 bg-[#F8F6F1] p-3">
+                  <p className="text-sm text-stone-600">Recovered</p>
+                  <p className="text-2xl font-bold text-teal-800 tabular-nums">
                     {agentCases.filter((c) => c.paymentStatus === 'Paid').length}
                   </p>
                 </div>
@@ -724,17 +703,16 @@ export function AgentApp() {
             </GlassCard>
 
             <GlassCard className="p-5">
-              <h3 className="mb-3 text-lg font-bold text-white">Recent Case Events</h3>
+              <h3 className="mb-3 text-lg font-bold text-stone-900">Recent Case Events</h3>
               <Timeline items={agentCases.flatMap((c) => c.timeline).slice(0, 6)} />
             </GlassCard>
           </div>
         )}
       </main>
 
-      {/* Bottom Mobile Tab Bar */}
       <nav
         aria-label="Agent navigation"
-        className="fixed bottom-0 left-1/2 z-30 flex w-full max-w-md -translate-x-1/2 border-t border-white/18 bg-slate-950/90 px-4 py-2 backdrop-blur-xl"
+        className="fixed bottom-0 left-1/2 z-30 flex w-full max-w-md -translate-x-1/2 border-t border-stone-200 bg-white/95 px-4 py-2 backdrop-blur-lg"
       >
         <button
           type="button"
@@ -743,7 +721,7 @@ export function AgentApp() {
             setTab('worklist');
           }}
           className={`flex min-h-[48px] flex-1 flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold ${
-            tab === 'worklist' ? 'text-teal-300' : 'text-slate-200'
+            tab === 'worklist' ? 'text-teal-800' : 'text-stone-500'
           }`}
         >
           <ClipboardList className="h-5 w-5" aria-hidden="true" />
@@ -756,7 +734,7 @@ export function AgentApp() {
             setTab('activity');
           }}
           className={`flex min-h-[48px] flex-1 flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold ${
-            tab === 'activity' ? 'text-teal-300' : 'text-slate-200'
+            tab === 'activity' ? 'text-teal-800' : 'text-stone-500'
           }`}
         >
           <MapPin className="h-5 w-5" aria-hidden="true" />

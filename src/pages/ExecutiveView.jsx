@@ -21,7 +21,7 @@ import { formatINR } from '../utils/formatters';
 export function ExecutiveView() {
   const navigate = useNavigate();
   const { cases, loading, logout } = useRecoverStore();
-  const [section, setSection] = useState('portfolio'); // 'portfolio' | 'compliance'
+  const [section, setSection] = useState('portfolio');
 
   const citySentiment = useMemo(() => {
     const cities = ['Mumbai', 'Pune', 'Nagpur'];
@@ -58,15 +58,15 @@ export function ExecutiveView() {
   return (
     <div className="relative z-10 flex min-h-screen flex-col lg:flex-row">
       {/* Left Sidebar */}
-      <aside className="w-full shrink-0 border-b border-white/15 bg-slate-950/75 p-5 backdrop-blur-xl lg:w-64 lg:border-b-0 lg:border-r">
+      <aside className="w-full shrink-0 border-b border-stone-200 bg-[#ECE8DF]/90 p-5 backdrop-blur-lg lg:w-64 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between lg:block">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-teal-300">
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal-800">
               RecoverIQ · Executive
             </p>
-            <h1 className="mt-0.5 text-2xl font-extrabold text-white">Portfolio</h1>
-            <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-slate-200">
-              <Lock className="h-3 w-3 text-teal-300" /> Read-only view
+            <h1 className="mt-0.5 font-display text-3xl text-stone-900">Portfolio</h1>
+            <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-stone-300 bg-white px-2.5 py-0.5 text-xs font-semibold text-stone-700">
+              <Lock className="h-3 w-3 text-teal-700" /> Read-only view
             </span>
           </div>
           <button
@@ -87,7 +87,9 @@ export function ExecutiveView() {
             type="button"
             onClick={() => setSection('portfolio')}
             className={`flex min-h-[46px] shrink-0 items-center gap-3 rounded-xl px-4 py-2.5 text-left text-base font-semibold transition-all ${
-              section === 'portfolio' ? 'bg-teal-400 text-slate-950' : 'text-slate-100 hover:bg-white/10'
+              section === 'portfolio'
+                ? 'bg-[#0F766E] text-white shadow-sm'
+                : 'text-stone-700 hover:bg-white/70 hover:text-stone-900'
             }`}
           >
             <BarChart3 className="h-5 w-5" />
@@ -97,7 +99,9 @@ export function ExecutiveView() {
             type="button"
             onClick={() => setSection('compliance')}
             className={`flex min-h-[46px] shrink-0 items-center gap-3 rounded-xl px-4 py-2.5 text-left text-base font-semibold transition-all ${
-              section === 'compliance' ? 'bg-teal-400 text-slate-950' : 'text-slate-100 hover:bg-white/10'
+              section === 'compliance'
+                ? 'bg-[#0F766E] text-white shadow-sm'
+                : 'text-stone-700 hover:bg-white/70 hover:text-stone-900'
             }`}
           >
             <ShieldCheck className="h-5 w-5" />
@@ -132,23 +136,22 @@ export function ExecutiveView() {
           {section === 'portfolio' ? (
             <>
               <div>
-                <h2 className="text-2xl font-bold text-white">Executive Portfolio Summary</h2>
-                <p className="text-base text-slate-200">
+                <h2 className="font-display text-3xl text-stone-900">Executive Portfolio Summary</h2>
+                <p className="text-base text-stone-600">
                   Maharashtra regional performance, borrower sentiment &amp; fair-practice posture
                 </p>
               </div>
 
               <KpiGrid />
 
-              {/* City Sentiment Heatmap Tiles */}
               <GlassCard className="p-6">
                 <div className="flex items-center gap-2.5">
-                  <Globe2 className="h-5 w-5 text-teal-300" aria-hidden="true" />
-                  <h3 className="text-lg font-bold text-white">
+                  <Globe2 className="h-5 w-5 text-teal-700" aria-hidden="true" />
+                  <h3 className="text-lg font-bold text-stone-900">
                     City / State Sentiment View (Maharashtra)
                   </h3>
                 </div>
-                <p className="mt-1 text-sm text-slate-200">
+                <p className="mt-1 text-sm text-stone-600">
                   Aggregated from multilingual field notes with sample size (n) per region.
                 </p>
 
@@ -156,30 +159,30 @@ export function ExecutiveView() {
                   {citySentiment.map((c) => (
                     <div
                       key={c.city}
-                      className="rounded-2xl border border-white/18 bg-white/[0.06] p-5"
+                      className="rounded-2xl border border-stone-200 bg-white p-5"
                     >
                       <div className="flex items-baseline justify-between">
-                        <h4 className="text-xl font-bold text-white">{c.city}</h4>
-                        <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-teal-200">
+                        <h4 className="font-display text-2xl text-stone-900">{c.city}</h4>
+                        <span className="rounded-full border border-stone-200 bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-700">
                           n={c.n}
                         </span>
                       </div>
-                      <p className="mt-1 text-sm text-slate-200">
+                      <p className="mt-1 text-sm text-stone-600 tabular-nums">
                         Outstanding: {formatINR(c.outstanding)}
                       </p>
 
                       <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                        <div className="rounded-xl border border-teal-400/35 bg-teal-400/15 p-2.5">
-                          <p className="text-xs font-medium text-teal-100">Positive</p>
-                          <p className="mt-0.5 text-lg font-bold text-white">{c.positive}</p>
+                        <div className="rounded-xl border border-teal-200 bg-teal-50 p-2.5">
+                          <p className="text-xs font-medium text-teal-900">Positive</p>
+                          <p className="mt-0.5 text-lg font-bold text-teal-950 tabular-nums">{c.positive}</p>
                         </div>
-                        <div className="rounded-xl border border-amber-400/35 bg-amber-400/15 p-2.5">
-                          <p className="text-xs font-medium text-amber-100">Neutral</p>
-                          <p className="mt-0.5 text-lg font-bold text-white">{c.neutral}</p>
+                        <div className="rounded-xl border border-amber-200 bg-amber-50 p-2.5">
+                          <p className="text-xs font-medium text-amber-900">Neutral</p>
+                          <p className="mt-0.5 text-lg font-bold text-amber-950 tabular-nums">{c.neutral}</p>
                         </div>
-                        <div className="rounded-xl border border-red-400/35 bg-red-500/15 p-2.5">
-                          <p className="text-xs font-medium text-red-100">Negative</p>
-                          <p className="mt-0.5 text-lg font-bold text-white">{c.negative}</p>
+                        <div className="rounded-xl border border-rose-200 bg-rose-50 p-2.5">
+                          <p className="text-xs font-medium text-rose-900">Negative</p>
+                          <p className="mt-0.5 text-lg font-bold text-rose-950 tabular-nums">{c.negative}</p>
                         </div>
                       </div>
                     </div>
@@ -187,52 +190,51 @@ export function ExecutiveView() {
                 </div>
               </GlassCard>
 
-              {/* Sentiment Bar + Portfolio Summary */}
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <GlassCard className="p-6 lg:col-span-2">
-                  <h3 className="text-lg font-bold text-white">Regional Sentiment Breakdown</h3>
+                  <h3 className="text-lg font-bold text-stone-900">Regional Sentiment Breakdown</h3>
                   <div className="mt-4 h-64">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={citySentiment}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
-                        <XAxis dataKey="city" stroke="#CBD5E1" fontSize={13} />
-                        <YAxis stroke="#CBD5E1" fontSize={13} allowDecimals={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(20,24,31,0.08)" />
+                        <XAxis dataKey="city" stroke="#4B5563" fontSize={13} />
+                        <YAxis stroke="#4B5563" fontSize={13} allowDecimals={false} />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: 'rgba(15, 23, 42, 0.94)',
-                            border: '1px solid rgba(255,255,255,0.2)',
+                            backgroundColor: '#FFFFFF',
+                            border: '1px solid rgba(20,24,31,0.12)',
                             borderRadius: '12px',
-                            color: '#f8fafc',
+                            color: '#14181F',
                           }}
                         />
-                        <Bar dataKey="positive" name="Positive" stackId="s" fill="#2DD4BF" />
-                        <Bar dataKey="neutral" name="Neutral" stackId="s" fill="#F59E0B" />
-                        <Bar dataKey="negative" name="Negative" stackId="s" fill="#F87171" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="positive" name="Positive" stackId="s" fill="#0F766E" />
+                        <Bar dataKey="neutral" name="Neutral" stackId="s" fill="#D97706" />
+                        <Bar dataKey="negative" name="Negative" stackId="s" fill="#BE123C" radius={[6, 6, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
                 </GlassCard>
 
                 <GlassCard className="p-6">
-                  <h3 className="text-lg font-bold text-white">Portfolio Summary</h3>
+                  <h3 className="text-lg font-bold text-stone-900">Portfolio Summary</h3>
                   <div className="mt-4 space-y-3 text-base">
-                    <div className="flex justify-between rounded-xl border border-white/12 bg-white/5 p-3">
-                      <span className="text-slate-200">Total Accounts</span>
-                      <span className="font-bold text-white">{cases.length}</span>
+                    <div className="flex justify-between rounded-xl border border-stone-200 bg-white p-3">
+                      <span className="text-stone-600">Total Accounts</span>
+                      <span className="font-bold text-stone-900 tabular-nums">{cases.length}</span>
                     </div>
-                    <div className="flex justify-between rounded-xl border border-white/12 bg-white/5 p-3">
-                      <span className="text-slate-200">Digital-First Cures</span>
-                      <span className="font-bold text-teal-300">
+                    <div className="flex justify-between rounded-xl border border-stone-200 bg-white p-3">
+                      <span className="text-stone-600">Digital-First Cures</span>
+                      <span className="font-bold text-teal-800 tabular-nums">
                         {cases.filter((c) => c.recommendedChannel === 'Digital').length}
                       </span>
                     </div>
-                    <div className="flex justify-between rounded-xl border border-white/12 bg-white/5 p-3">
-                      <span className="text-slate-200">Paused (Hardship / Dispute)</span>
-                      <span className="font-bold text-amber-200">{pausedCount}</span>
+                    <div className="flex justify-between rounded-xl border border-stone-200 bg-white p-3">
+                      <span className="text-stone-600">Paused (Hardship / Dispute)</span>
+                      <span className="font-bold text-amber-800 tabular-nums">{pausedCount}</span>
                     </div>
-                    <div className="flex justify-between rounded-xl border border-white/12 bg-white/5 p-3">
-                      <span className="text-slate-200">90+ DPD NPA Accounts</span>
-                      <span className="font-bold text-red-300">
+                    <div className="flex justify-between rounded-xl border border-stone-200 bg-white p-3">
+                      <span className="text-stone-600">90+ DPD NPA Accounts</span>
+                      <span className="font-bold text-rose-700 tabular-nums">
                         {cases.filter((c) => c.dpd >= 90).length}
                       </span>
                     </div>

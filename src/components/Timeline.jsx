@@ -2,18 +2,18 @@ import { CalendarCheck2, CreditCard, MapPin, MessageSquare, PhoneCall, ShieldAle
 import { formatDateTime } from '../utils/formatters';
 
 const ICON_MAP = {
-  visit: { icon: MapPin, color: 'text-teal-300 bg-teal-400/15 border-teal-400/30' },
-  call: { icon: PhoneCall, color: 'text-sky-300 bg-sky-400/15 border-sky-400/30' },
-  note: { icon: MessageSquare, color: 'text-indigo-200 bg-indigo-400/20 border-indigo-400/30' },
-  promise: { icon: CalendarCheck2, color: 'text-amber-200 bg-amber-400/20 border-amber-400/30' },
-  payment: { icon: CreditCard, color: 'text-teal-200 bg-teal-400/20 border-teal-400/35' },
-  nudge: { icon: ShieldAlert, color: 'text-slate-200 bg-white/10 border-white/20' },
+  visit: { icon: MapPin, color: 'text-teal-800 bg-teal-50 border-teal-200' },
+  call: { icon: PhoneCall, color: 'text-sky-800 bg-sky-50 border-sky-200' },
+  note: { icon: MessageSquare, color: 'text-indigo-800 bg-indigo-50 border-indigo-200' },
+  promise: { icon: CalendarCheck2, color: 'text-amber-800 bg-amber-50 border-amber-200' },
+  payment: { icon: CreditCard, color: 'text-emerald-800 bg-emerald-50 border-emerald-200' },
+  nudge: { icon: ShieldAlert, color: 'text-stone-700 bg-stone-100 border-stone-200' },
 };
 
 export function Timeline({ items = [] }) {
   if (!items.length) {
     return (
-      <div className="rounded-2xl border border-white/15 bg-white/5 p-6 text-center text-base text-slate-200">
+      <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6 text-center text-base text-stone-600">
         No case activity recorded yet.
       </div>
     );
@@ -27,7 +27,7 @@ export function Timeline({ items = [] }) {
         return (
           <li
             key={item.id}
-            className="flex gap-3.5 rounded-2xl border border-white/12 bg-white/[0.05] p-3.5"
+            className="flex gap-3.5 rounded-2xl border border-stone-200/90 bg-white/80 p-3.5"
           >
             <div
               className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${cfg.color}`}
@@ -36,12 +36,12 @@ export function Timeline({ items = [] }) {
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-base font-semibold text-white">{item.title}</p>
-                <span className="text-sm text-slate-200">{formatDateTime(item.at)}</span>
+                <p className="text-base font-semibold text-stone-900">{item.title}</p>
+                <span className="text-sm text-stone-500">{formatDateTime(item.at)}</span>
               </div>
-              <p className="mt-1 text-base leading-snug text-slate-100">{item.detail}</p>
+              <p className="mt-1 text-base leading-snug text-stone-700">{item.detail}</p>
               {item.actor && (
-                <p className="mt-1 text-sm text-teal-200/90">By {item.actor}</p>
+                <p className="mt-1 text-sm font-medium text-teal-800">By {item.actor}</p>
               )}
             </div>
           </li>

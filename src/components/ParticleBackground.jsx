@@ -29,11 +29,11 @@ export function ParticleBackground() {
     resize();
 
     const isMobile = width < 768;
-    const count = isMobile ? 65 : 155;
+    const count = isMobile ? 55 : 130;
 
     const particles = Array.from({ length: count }, (_, idx) => {
-      const baseVx = (Math.random() - 0.5) * 0.36;
-      const baseVy = (Math.random() - 0.5) * 0.36;
+      const baseVx = (Math.random() - 0.5) * 0.28;
+      const baseVy = (Math.random() - 0.5) * 0.28;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
@@ -41,7 +41,7 @@ export function ParticleBackground() {
         vy: baseVy,
         baseVx,
         baseVy,
-        r: 1.2 + Math.random() * 1.9,
+        r: 1.2 + Math.random() * 1.5,
         teal: idx % 5 === 0,
       };
     });
@@ -69,21 +69,19 @@ export function ParticleBackground() {
             const dx = p.x - mouse.x;
             const dy = p.y - mouse.y;
             const distSq = dx * dx + dy * dy;
-            const radius = 150;
+            const radius = 140;
             if (distSq < radius * radius && distSq > 0.01) {
               const dist = Math.sqrt(distSq);
-              const force = (1 - dist / radius) * 1.35;
+              const force = (1 - dist / radius) * 1.2;
               const nx = dx / dist;
               const ny = dy / dist;
-              // Repulsion + subtle tangential swirl
-              p.vx += nx * force * 0.45 - ny * force * 0.22;
-              p.vy += ny * force * 0.45 + nx * force * 0.22;
+              p.vx += nx * force * 0.4 - ny * force * 0.2;
+              p.vy += ny * force * 0.4 + nx * force * 0.2;
             }
           }
 
-          // Ease back toward gentle base drift
-          p.vx += (p.baseVx - p.vx) * 0.04;
-          p.vy += (p.baseVy - p.vy) * 0.04;
+          p.vx += (p.baseVx - p.vx) * 0.045;
+          p.vy += (p.baseVy - p.vy) * 0.045;
 
           p.x += p.vx;
           p.y += p.vy;
@@ -96,14 +94,14 @@ export function ParticleBackground() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.teal ? 'rgba(45, 212, 191, 0.36)' : 'rgba(186, 200, 255, 0.24)';
+        ctx.fillStyle = p.teal ? 'rgba(15, 118, 110, 0.24)' : 'rgba(20, 24, 31, 0.14)';
         ctx.fill();
       }
 
-      const linkDist = isMobile ? 95 : 120;
+      const linkDist = isMobile ? 85 : 110;
       const linkDistSq = linkDist * linkDist;
 
-      ctx.lineWidth = 0.75;
+      ctx.lineWidth = 0.7;
       for (let i = 0; i < particles.length; i += 1) {
         const a = particles[i];
         for (let j = i + 1; j < particles.length; j += 1) {
@@ -112,10 +110,10 @@ export function ParticleBackground() {
           const dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < linkDistSq) {
-            const alpha = (1 - d2 / linkDistSq) * 0.14;
+            const alpha = (1 - d2 / linkDistSq) * 0.1;
             ctx.strokeStyle = a.teal || b.teal
-              ? `rgba(45, 212, 191, ${alpha})`
-              : `rgba(148, 163, 255, ${alpha * 0.85})`;
+              ? `rgba(15, 118, 110, ${alpha})`
+              : `rgba(20, 24, 31, ${alpha * 0.75})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -127,7 +125,7 @@ export function ParticleBackground() {
 
     let rafId = null;
     let lastTime = 0;
-    const minInterval = 1000 / 60; // cap at 60fps
+    const minInterval = 1000 / 60;
 
     const animate = (now) => {
       if (document.visibilityState === 'hidden') {
@@ -184,7 +182,7 @@ export function ParticleBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-85"
+      className="pointer-events-none fixed inset-0 z-0 opacity-90"
     />
   );
 }

@@ -17,11 +17,11 @@ export function ToastContainer() {
           const isSuccess = toast.type === 'success';
           const isWarning = toast.type === 'warning';
           const Icon = isSuccess ? CheckCircle2 : isWarning ? AlertTriangle : Info;
-          const border = isSuccess
-            ? 'border-teal-400/50 bg-slate-900/95 text-teal-100'
+          const style = isSuccess
+            ? 'border-teal-300 bg-white text-stone-900'
             : isWarning
-            ? 'border-amber-400/50 bg-slate-900/95 text-amber-100'
-            : 'border-white/25 bg-slate-900/95 text-slate-100';
+            ? 'border-amber-300 bg-amber-50 text-stone-900'
+            : 'border-stone-300 bg-white text-stone-900';
 
           return (
             <motion.div
@@ -30,16 +30,21 @@ export function ToastContainer() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.96 }}
               transition={{ duration: 0.2 }}
-              className={`pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 shadow-2xl backdrop-blur-xl ${border}`}
+              className={`pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 shadow-xl ${style}`}
               role="status"
             >
-              <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <p className="flex-1 text-sm font-medium text-white">{toast.message}</p>
+              <Icon
+                className={`h-5 w-5 shrink-0 ${
+                  isSuccess ? 'text-teal-700' : isWarning ? 'text-amber-700' : 'text-stone-700'
+                }`}
+                aria-hidden="true"
+              />
+              <p className="flex-1 text-sm font-medium text-stone-900">{toast.message}</p>
               <button
                 type="button"
                 onClick={() => removeToast(toast.id)}
                 aria-label="Dismiss notification"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-200 hover:bg-white/10"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100"
               >
                 <X className="h-4 w-4" />
               </button>

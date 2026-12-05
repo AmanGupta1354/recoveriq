@@ -18,7 +18,7 @@ function RoleGuard({ allowedRole, children }) {
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="relative min-h-screen text-slate-50">
+      <div className="relative min-h-screen text-[#14181F]">
         <ParticleBackground />
         <Routes>
           <Route path="/" element={<LoginPage />} />
