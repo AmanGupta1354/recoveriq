@@ -67,7 +67,7 @@ export function LoginPage() {
               </div>
             </div>
             <span className="hidden rounded-full border border-stone-200 bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-700 sm:inline-block">
-              Sahyadri Finance
+              Aman Finance
             </span>
           </div>
 
